@@ -146,6 +146,23 @@ test("the portal includes its core editorial surfaces", async () => {
   assert.match(styles, /prefers-reduced-motion/);
 });
 
+test("the enlaces card is published at /enlaces/index.html", async () => {
+  const [html, config] = await Promise.all([
+    readFile(new URL("public/enlaces/index.html", root), "utf8"),
+    readFile(new URL("next.config.ts", root), "utf8"),
+  ]);
+
+  assert.match(html, /<title>Pío Deportes \| Enlaces y contacto<\/title>/);
+  assert.match(html, /href="https:\/\/www\.piodeportes\.com\/"/);
+  assert.match(html, /href="https:\/\/www\.instagram\.com\/piodeportes\/"/);
+  assert.match(html, /href="https:\/\/www\.youtube\.com\/@piodeportes\?sub_confirmation=1"/);
+  assert.match(html, /href="https:\/\/www\.facebook\.com\/piodeportes\/"/);
+  assert.match(html, /href="mailto:piodeportes@piodeportes\.com"/);
+  assert.match(html, /href="tel:\+18095199191"/);
+  assert.match(config, /source: "\/enlaces", destination: "\/enlaces\/index\.html", permanent: true/);
+  await access(new URL("public/enlaces/QR-Pio-Deportes.png", root));
+});
+
 test("production assets and deployment recipes are present", async () => {
   await Promise.all([
     access(new URL("public/pio-logo-original.png", root)),

@@ -13,6 +13,7 @@ const nextConfig: NextConfig = {
       { source: "/categoria/moto-gp", destination: "/categoria/motogp", permanent: true },
       { source: "/categoria/motor", destination: "/categoria/automovilismo", permanent: true },
       { source: "/categoria/beisbol-del-caribe", destination: "/categoria/beisbol-latino", permanent: true },
+      { source: "/enlaces", destination: "/enlaces/index.html", permanent: true },
     ];
   },
   async rewrites() {
