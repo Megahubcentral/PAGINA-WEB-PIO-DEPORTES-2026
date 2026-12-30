@@ -163,6 +163,17 @@ test("the enlaces card is published at /enlaces/index.html", async () => {
   await access(new URL("public/enlaces/QR-Pio-Deportes.png", root));
 });
 
+test("the live radio player uses the Pio Deportes stream", async () => {
+  const [player, environment] = await Promise.all([
+    readFile(new URL("app/components/LiveWidgets.tsx", root), "utf8"),
+    readFile(new URL(".env.example", root), "utf8"),
+  ]);
+
+  assert.match(player, /https:\/\/radio\.piodeportes\.com\/stream/);
+  assert.doesNotMatch(player, /streamingcpanel/);
+  assert.match(environment, /^NEXT_PUBLIC_RADIO_STREAM_URL=https:\/\/radio\.piodeportes\.com\/stream$/m);
+});
+
 test("production assets and deployment recipes are present", async () => {
   await Promise.all([
     access(new URL("public/pio-logo-original.png", root)),
