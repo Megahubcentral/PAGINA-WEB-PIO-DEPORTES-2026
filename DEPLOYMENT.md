@@ -191,7 +191,7 @@ Estas fuentes son públicas pero no constituyen APIs documentadas con garantía 
 
 - Google Ads: completar el cliente y los IDs de slots en las variables públicas.
 - Venta directa: sustituir cualquier bloque `AdSlot` por una creatividad enlazada o conectarlo al ad server contratado.
-- Radio: la señal pública asociada a TuneIn (`Pio Deportes 1080`, estación 182264) queda configurada por defecto como MP3 a 192 kbps. `NEXT_PUBLIC_RADIO_STREAM_URL` permite sustituirla si cambia el proveedor.
+- Radio: la señal por defecto es `https://radio.piodeportes.com/stream` (MP3 a 192 kbps). `NEXT_PUBLIC_RADIO_STREAM_URL` permite sustituirla si cambia el proveedor. El enlace a TuneIn se mantiene como alternativa de escucha.
 - Pio Play: publicar cada pieza en la categoría `videos`, asignar una imagen destacada y colocar como primer bloque un video nativo o embed de YouTube/Vimeo. El portal lo convierte en una pieza de la videoteca, separada de las noticias.
 - Video dentro de una noticia: en Gutenberg, añadir un bloque **Video**, **YouTube**, **Vimeo** o **Incrustado** en cualquier punto del cuerpo. El portal conserva su posición y lo presenta automáticamente en formato panorámico 16:9.
 - Para distribución de alto tráfico conviene usar YouTube, Vimeo, Mux o Cloudflare Stream en vez de servir archivos pesados directamente desde WordPress.

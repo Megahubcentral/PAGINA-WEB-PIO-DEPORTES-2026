@@ -15,7 +15,7 @@ export type BreakingHeadline = {
 const breakingTickerInterval = 7000;
 
 const tuneInUrl = "https://tunein.com/radio/Pio-Deportes-1080-s182264/";
-const tuneInStreamUrl = "https://radio.streamingcpanel.com:7006/;";
+const radioStreamUrl = "https://radio.piodeportes.com/stream";
 const waveBars = Array.from({ length: 22 }, (_, index) => index);
 
 function toPlaybackStreamUrl(url: string) {
@@ -140,7 +140,7 @@ export function RadioProvider({ children }: { children: ReactNode }) {
   const [levels, setLevels] = useState(idleWaveLevels);
   const [flyoverDismissed, setFlyoverDismissed] = useState(false);
   const [webkitPlayback, setWebkitPlayback] = useState(false);
-  const streamUrl = toPlaybackStreamUrl(process.env.NEXT_PUBLIC_RADIO_STREAM_URL || tuneInStreamUrl);
+  const streamUrl = toPlaybackStreamUrl(process.env.NEXT_PUBLIC_RADIO_STREAM_URL || radioStreamUrl);
   const flyoverVisible = (playing || loading) && !flyoverDismissed;
 
   const prepareAnalyzer = async () => {
